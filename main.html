@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login Page</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      display: flex; height: 100vh; justify-content: center;
+      align-items: center; font-family: sans-serif;
+      background: #f2f2f2;
+    }
+    .container {
+      background: #fff; padding: 2rem; border-radius: 8px;
+      width: 320px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    h2 { text-align: center; margin-bottom: 1.5rem; }
+    label { display: block; margin-bottom: .5rem; }
+    input[type="text"],
+    input[type="password"] {
+      width: 100%; padding: .5rem; margin-bottom: 1rem;
+      border: 1px solid #ccc; border-radius: 4px;
+    }
+    .checkbox { font-size: 0.9rem; margin-bottom: 1rem; }
+    button {
+      width: 100%; padding: .75rem; background: #007bff;
+      border: none; color: white; border-radius: 4px;
+      cursor: pointer; font-size: 1rem;
+    }
+    button:hover { background: #0056b3; }
+    .forgot { text-align: right; margin-top: 0.75rem; font-size: 0.9rem;}
+    .forgot a { color: #007bff; text-decoration: none; }
+    .forgot a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Login</h2>
+    <form id="loginForm">
+      <label for="user">Username</label>
+      <input type="text" id="user" name="user" placeholder="Enter username" required>
+
+      <label for="pwd">Password</label>
+      <input type="password" id="pwd" name="pwd" placeholder="Enter password" required>
+
+      <div class="checkbox">
+        <label><input type="checkbox" name="remember" /> Remember Me</label>
+      </div>
+
+      <button type="submit">Login</button>
+      <p class="forgot"><a href="#">Forgot Password?</a></p>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const u = document.getElementById('user').value;
+      const p = document.getElementById('pwd').value;
+      if (u === 'demo' && p === 'demo123') {
+        alert('Login successful!');
+      } else {
+        alert('Invalid username or password.');
+      }
+    });
+  </script>
+</body>
+</html>
